@@ -67,7 +67,7 @@ tinyscheme.log:
 html: index.html
 
 index.html: errors.csv stats.scm
-	mit-scheme --load stats.scm --eval '(begin (format-stats) (%exit 0))'
+	curry stats.scm
 
 clean:
 	rm -f *.log errors.csv
