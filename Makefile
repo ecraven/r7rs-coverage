@@ -1,7 +1,7 @@
 .PHONY: all html clean
 
 # slowest first
-all: sagittarius kawa racket mit chibi chicken cyclone foment gauche gerbil guile husk loko owllisp  # chez larceny picrin
+all: sagittarius kawa racket mit chibi chicken cyclone curry foment gauche gerbil guile husk loko owllisp  # chez larceny picrin
 
 chez: chez.log Makefile
 chez.log:
@@ -12,6 +12,9 @@ chibi.log:
 chicken: chicken.log Makefile
 chicken.log:
 	./coverage chicken
+curry: curry.log Makefile
+curry.log:
+	./coverage curry
 cyclone: cyclone.log Makefile
 cyclone.log:
 	./coverage cyclone
