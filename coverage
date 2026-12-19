@@ -7,6 +7,10 @@ HUSKI=${HUSKI:-huski}
 HUSKC=${HUSKC:-huskc}
 
 case "$1" in
+    curry) SCHEME_EXE=curry_exec
+           SCHEME_NAME=curry
+           SCHEME_VERSION=$(curry -v | sed 's/^Curry Scheme \([^ ]*\).*/\1/')
+           ;;
     husk) SCHEME_EXE=husk_exec
           SCHEME_NAME=husk
           SCHEME_VERSION=$($HUSKC --version | grep Version | cut -d\  -f 3)
@@ -120,6 +124,11 @@ picrin_exec() {
 
 gerbil_exec() {
     timeout -k ${CPU_LIMIT} ${CPU_LIMIT} ${GXI} --lang r7rs $1
+    status=$?
+}
+
+curry_exec() {
+    timeout ${CPU_LIMIT} curry $1
     status=$?
 }
 
